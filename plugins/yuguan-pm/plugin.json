@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yuguan-pm",
+  "version": "0.1.1",
+  "description": "为产品经理读取飞书中的 PRD 规范与适用模板，按用户要求给出选型依据、提纲或草稿。",
+  "author": {
+    "name": "域观科技"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "域观 PM",
+        "shortDescription": "从飞书读取现行规范和对应 PRD 模板",
+        "longDescription": "识别新产品、重要迭代和一般需求，读取当前用户有权限访问的飞书原文。默认只读，按要求在对话中起草。",
+        "developerName": "域观科技",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "帮我看一下这次需求该用哪份 PRD 模板。",
+          "按公司当前的规范和模板给我一份新产品 PRD 提纲。"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "yuguan",
+  "interface": {
+    "displayName": "域观插件市场"
+  },
+  "plugins": [
+    {
+      "name": "yuguan-feishu",
+      "source": {
+        "source": "local",
+        "path": "./plugins/yuguan-feishu"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "yuguan-pm",
+      "source": {
+        "source": "local",
+        "path": "./plugins/yuguan-pm"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
