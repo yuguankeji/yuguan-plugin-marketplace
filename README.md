@@ -2,7 +2,7 @@
 
 这里收录域观自研的插件和团队在实际工作中验证过的第三方插件，供同事按需安装。仅支持 Codex。
 
-**首次接入飞书**，从 [域观飞书助手](plugins/yuguan-feishu/README.md) 开始。**查规范或写需求**，使用 [域观 PM](plugins/yuguan-pm/README.md)。已有本人独立飞书应用和可用 CLI 的同事可以直接安装 PM 插件。
+**首次接入飞书**，从 [域观飞书助手](plugins/yuguan-feishu/README.md) 开始。**查阅 PRD 规范与模板**，使用 [域观 PM](plugins/yuguan-pm/README.md)。已有本人独立飞书应用和可用 CLI 的同事可以直接安装 PM 插件。
 
 [快速开始](#快速开始) · [插件目录](#插件目录) · [更新与排查](#更新与排查) · [仓库结构](#仓库结构) · [收录与维护规范](#收录与维护规范)
 
@@ -37,12 +37,12 @@ codex plugin add yuguan-pm@yuguan
 | 插件 | 版本 | 适用场景 | 使用说明 |
 | --- | --- | --- | --- |
 | 域观飞书助手 · `yuguan-feishu` | 0.1.0 | 检查 CLI、引导安装、创建个人应用及登录 | [接入指南](plugins/yuguan-feishu/README.md) |
-| 域观 PM · `yuguan-pm` | 0.1.1 | 只读查询飞书 PRD 规范及模板，在对话中起草需求 | [配置与示例](plugins/yuguan-pm/README.md) |
+| 域观 PM · `yuguan-pm` | 0.1.2 | 按需读取飞书里的 PRD 编写规范、产品需求模板和迭代需求模板 | [配置与示例](plugins/yuguan-pm/README.md) |
 
 ### 第一次试用
 
 - **飞书助手**　“请用 feishu-setup 检查我的飞书环境，只做检查。”
-- **域观 PM**　“请用 yuguan-prd 读取公司规范，判断这项需求该用哪个模板。” 首次按提示在本地提供飞书「文档模板」目录页链接。请勿向公开仓库或 Issue 提交该链接。
+- **域观 PM**　“请用 yuguan-prd 读取公司的 PRD 编写规范和两份模板，列出各自的章节。” 首次按提示在本地提供飞书「文档模板」目录页链接。请勿向公开仓库或 Issue 提交该链接。
 
 ## 更新与排查
 

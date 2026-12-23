@@ -2,14 +2,14 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { delimiter, join } from 'node:path';
+import { delimiter, join, isAbsolute } from 'node:path';
 
 function fail(message) { throw new Error(message); }
 const config = join(homedir(), '.config', 'yuguan-pm', 'index-url.txt');
 const routes = {
-  guide: { label: /PRD编写与管理规范/i, title: /产品需求文档.*编写与管理规范/ },
-  product: { label: /^产品需求[（(]PRD[）)]$/i, title: /产品需求模板/ },
-  iteration: { label: /^迭代需求[（(]PRD[）)]$/i, title: /迭代需求模板/ }
+  guide: { label: /^PRD编写与管理规范$/i, title: /^产品需求文档[（(]PRD[）)]编写与管理规范$/i },
+  product: { label: /^产品需求[（(]PRD[）)]$/i, title: /^产品需求模板[（(]PRD[）)]$/i },
+  iteration: { label: /^迭代需求[（(]PRD[）)]$/i, title: /^迭代需求模板[（(]PRD[）)]$/i }
 };
 
 function wiki(raw, origin) {
@@ -26,6 +26,7 @@ function resolveCli() {
   for (const part of (process.env.PATH || '').split(delimiter)) {
     if (!part) continue;
     const bin = part.replace(/^"|"$/g, '');
+    if (!isAbsolute(bin)) continue;
     const exe = join(bin, 'lark-cli.exe');
     if (existsSync(exe)) return [exe];
     const runner = join(bin, 'node_modules', '@larksuite', 'cli', 'scripts', 'run.js');
@@ -78,7 +79,7 @@ try {
   const index = fetchDoc(cli, url, '模板目录');
   const route = routes[mode];
   const selected = fetchDoc(cli, resolveLink(index, route), mode);
-  if (!route.title.test(selected.title.replace(/\s+/g,''))) fail('实际文档与预期类型不符，请核对目录。');
+  if (!route.title.test(selected.title.replace(/\s+/g,'').replace(/^\d+[A-Za-z]?/,''))) fail('实际文档与预期类型不符，请核对目录。');
   if (!/<h1\b/.test(selected.content) || !/<table\b/.test(selected.content))
     fail('缺少预期章节或表格，无法确认文档完整。');
   // Preserve the original XML (including del, table and whiteboard).
