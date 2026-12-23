@@ -37,12 +37,12 @@ codex plugin add yuguan-pm@yuguan
 | 插件 | 版本 | 适用场景 | 使用说明 |
 | --- | --- | --- | --- |
 | 域观飞书助手 · `yuguan-feishu` | 0.1.0 | 检查 CLI、引导安装、创建个人应用及登录 | [接入指南](plugins/yuguan-feishu/README.md) |
-| 域观 PM · `yuguan-pm` | 0.1.2 | 按需读取飞书里的 PRD 编写规范、产品需求模板和迭代需求模板 | [配置与示例](plugins/yuguan-pm/README.md) |
+| 域观 PM · `yuguan-pm` | 0.2.0 | 自动定位知识库，按需读取 PRD 规范和两份模板 | [权限与示例](plugins/yuguan-pm/README.md) |
 
 ### 第一次试用
 
 - **飞书助手**　“请用 feishu-setup 检查我的飞书环境，只做检查。”
-- **域观 PM**　“请用 yuguan-prd 读取公司的 PRD 编写规范和两份模板，列出各自的章节。” 首次按提示在本地提供飞书「文档模板」目录页链接。请勿向公开仓库或 Issue 提交该链接。
+- **域观 PM**　“请用 yuguan-prd 读取公司的 PRD 编写规范和两份模板，列出各自的章节。” 完成个人飞书授权后，插件会自动定位目录，无需填写链接。首次使用需要文档及知识库目录的只读权限，详见[个人接入说明](plugins/yuguan-pm/README.md#接入)。
 
 ## 更新与排查
 
