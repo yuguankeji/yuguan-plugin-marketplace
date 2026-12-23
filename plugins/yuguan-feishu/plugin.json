@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yuguan-feishu",
+  "version": "0.1.0",
+  "description": "引导员工安装飞书官方 CLI、创建本人独立的飞书应用并按需授权。默认只做本地检查。",
+  "author": {
+    "name": "域观科技"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "域观飞书助手",
+        "shortDescription": "飞书 CLI 安装引导与个人应用接入",
+        "longDescription": "检查本机 CLI、应用与用户登录状态。已有应用先确认归属，缺失时引导本人创建，按实际用途授权。",
+        "developerName": "域观科技",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "检查我的飞书 CLI 环境，先不要改动任何设置。",
+          "帮我接入自己的飞书应用，用于只读访问产品文档。"
+        ]
+      }
+    }
+  }
+}

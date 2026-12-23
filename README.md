@@ -2,7 +2,7 @@
 
 这里收录域观自研的插件和团队在实际工作中验证过的第三方插件，供同事按需安装。仅支持 Codex。
 
-> **当前状态**　市场清单尚未发布，暂无可安装的插件。清单发布后即可按下方步骤添加市场。
+**首次接入飞书**，从 [域观飞书助手](plugins/yuguan-feishu/README.md) 开始。**查阅 PRD 规范与模板**，使用 [域观 PM](plugins/yuguan-pm/README.md)。已有本人独立飞书应用和可用 CLI 的同事可以直接安装 PM 插件。
 
 [快速开始](#快速开始) · [插件目录](#插件目录) · [更新与排查](#更新与排查) · [仓库结构](#仓库结构) · [收录与维护规范](#收录与维护规范)
 
@@ -20,23 +20,29 @@
 
 ```sh
 codex plugin marketplace add yuguankeji/yuguan-plugin-marketplace
-codex plugin list --marketplace yuguan
+codex plugin list --marketplace yuguan --available --json
 ```
 
-添加市场后，按需安装插件。在 Codex CLI 对话中输入 `/plugins`，切换到域观插件市场，选择插件并安装。也可以在终端运行以下命令，将 `插件名` 换成列表中 `@` 前的名称。
+在 Codex 中打开 `/plugins`，选择「域观插件市场」，或在终端按需运行以下安装命令。
 
 ```sh
-codex plugin add 插件名@yuguan
+codex plugin add yuguan-feishu@yuguan
+codex plugin add yuguan-pm@yuguan
 ```
 
-安装后，在 `/plugins` 中确认插件已启用。新建对话，按插件说明试用一个示例。需要连接业务系统时，按提示使用自己的账号授权。
+安装后，在 `/plugins` 中确认已启用，再新建对话试用。每位员工创建或复用本人独立的飞书应用，并用工作账号授权。安装插件不会自动创建应用、授予飞书权限或更改现有配置。
 
 ## 插件目录
 
-| 来源 | 插件 | 用途 | 使用说明 |
+| 插件 | 版本 | 适用场景 | 使用说明 |
 | --- | --- | --- | --- |
-| 域观自研 | 暂无 | — | — |
-| 第三方精选 | 暂无 | — | — |
+| 域观飞书助手 · `yuguan-feishu` | 0.1.0 | 检查 CLI、引导安装、创建个人应用及登录 | [接入指南](plugins/yuguan-feishu/README.md) |
+| 域观 PM · `yuguan-pm` | 0.1.2 | 按需读取飞书里的 PRD 编写规范、产品需求模板和迭代需求模板 | [配置与示例](plugins/yuguan-pm/README.md) |
+
+### 第一次试用
+
+- **飞书助手**　“请用 feishu-setup 检查我的飞书环境，只做检查。”
+- **域观 PM**　“请用 yuguan-prd 读取公司的 PRD 编写规范和两份模板，列出各自的章节。” 首次按提示在本地提供飞书「文档模板」目录页链接。请勿向公开仓库或 Issue 提交该链接。
 
 ## 更新与排查
 
@@ -44,7 +50,7 @@ codex plugin add 插件名@yuguan
 
 ```sh
 codex plugin marketplace upgrade yuguan
-codex plugin list --marketplace yuguan
+codex plugin list --marketplace yuguan --available --json
 ```
 
 | 遇到的问题 | 处理方法 |
@@ -55,7 +61,7 @@ codex plugin list --marketplace yuguan
 
 ## 仓库结构
 
-以下是仓库的目录约定。收录首个本地插件前，`plugins/` 只保留 `.gitkeep`。模板、文档和脚本目录按需启用。
+以下是仓库的目录约定。模板、文档和脚本目录按需启用。
 
 ```text
 yuguan-plugin-marketplace/
@@ -63,7 +69,8 @@ yuguan-plugin-marketplace/
 │   └── plugins/
 │       └── marketplace.json    # Codex 读取的市场清单
 ├── plugins/
-│   └── .gitkeep                # 保留空目录，收录首个本地插件后移除
+│   ├── yuguan-feishu/          # 飞书安装与个人应用接入
+│   └── yuguan-pm/              # 产品需求规范与模板
 ├── templates/                  # 可复用的插件和技能模板
 ├── docs/                       # 多个插件共用的开发、测试和发布指南
 ├── scripts/                    # 仓库维护脚本，如清单校验
@@ -73,17 +80,7 @@ yuguan-plugin-marketplace/
 └── .gitignore                  # 排除本地配置和临时文件
 ```
 
-`marketplace.json` 决定 Codex 能发现哪些插件。市场标识为 `yuguan`，显示名称为「域观插件市场」。初始清单如下。
-
-```json
-{
-  "name": "yuguan",
-  "interface": {
-    "displayName": "域观插件市场"
-  },
-  "plugins": []
-}
-```
+[市场清单](.agents/plugins/marketplace.json) 决定 Codex 能发现哪些插件。市场标识为 `yuguan`，显示名称为「域观插件市场」。
 
 ## 收录与维护规范
 

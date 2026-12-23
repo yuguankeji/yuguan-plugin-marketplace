@@ -1,0 +1,23 @@
+{
+  "name": "yuguan-pm",
+  "version": "0.1.2",
+  "description": "按需读取飞书中的 PRD 编写与管理规范、产品需求模板和迭代需求模板。",
+  "author": {
+    "name": "域观科技"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "域观 PM",
+    "shortDescription": "只读查阅 PRD 规范与模板",
+    "longDescription": "使用本人飞书账号读取指定资料，展示原文条款、模板章节、表格字段及来源。",
+    "developerName": "域观科技",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "读取 PRD 编写与管理规范，查看版本维护要求。",
+      "读取产品需求模板和迭代需求模板，分别列出一级章节。"
+    ]
+  }
+}
