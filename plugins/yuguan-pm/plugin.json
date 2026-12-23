@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "yuguan-pm",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "按需读取飞书中的 PRD 编写与管理规范、产品需求模板和迭代需求模板。",
   "author": {
     "name": "域观科技"
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "域观 PM",
         "shortDescription": "只读查阅 PRD 规范与模板",
-        "longDescription": "使用本人飞书账号读取指定资料，展示原文条款、模板章节、表格字段及来源。",
+        "longDescription": "使用本人飞书账号自动定位公司的模板目录，按需展示规范条款、模板章节、表格字段及来源。无需填写目录链接。",
         "developerName": "域观科技",
         "category": "Productivity",
         "capabilities": [
