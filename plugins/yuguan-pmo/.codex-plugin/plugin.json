@@ -1,0 +1,21 @@
+{
+  "name": "yuguan-pmo",
+  "version": "0.1.0",
+  "description": "查阅飞书中的《项目与交付管理规范》，按需安装 Meegle CLI 并验证个人接入。",
+  "author": {
+    "name": "域观科技"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "域观 PMO",
+    "shortDescription": "项目与交付管理规范查阅、Meegle CLI 接入",
+    "longDescription": "用本人账号读取最新规范、章节和表格。按需检查或安装 Meegle CLI，引导登录飞书项目并验证空间访问。",
+    "developerName": "域观科技",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "查阅《项目与交付管理规范》中关于交付改期的条款，给出原文链接和修订号。",
+      "检查我的 Meegle CLI 安装情况，只做本地检查。",
+      "帮我接入飞书项目，安装缺少的 Meegle CLI 并验证空间访问。"
+    ]
+  }
+}
