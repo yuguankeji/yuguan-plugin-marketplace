@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yuguan-engineering",
+  "version": "0.1.0",
+  "description": "按需读取飞书中的技术设计文档（TDD）编写与管理规范和技术方案模板。",
+  "author": {
+    "name": "域观科技"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "域观 Engineering",
+        "shortDescription": "只读查阅 TDD 规范与技术设计文档模板",
+        "longDescription": "使用本人飞书账号自动定位公司知识库，按需查阅技术设计规范、模板章节、表格字段和原文出处。无需填写目录链接。",
+        "developerName": "域观科技",
+        "category": "Productivity",
+        "capabilities": [
+          "Read"
+        ],
+        "defaultPrompt": [
+          "查阅 TDD 编写与管理规范，列出技术评审的规定和出处。",
+          "读取技术设计文档模板，按原文顺序列出一级章节。"
+        ]
+      }
+    }
+  }
+}
